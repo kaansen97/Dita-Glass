@@ -848,6 +848,13 @@
         if (!id) at(el, 'error', `<${tag}> needs an id`);
       }
       if ((tag === 'title' || tag === 'mainbooktitle') && !el.textContent.trim() && !el.getElementsByTagName('image').length) at(el, 'warning', `Empty <${tag}>`);
+      // a figure caption ("Figure 2: ...") must be followed by a picture
+      if (tag === 'p' && (/(^|\s)Caption(\s|$)/.test(el.getAttribute('outputclass') || '') || /^\s*(Figure|Fig\.|Figura|Graphique|Gráfico|Chart|Graph)\s*\d+/i.test(el.textContent))
+          && /^\s*(Figure|Fig\.|Figura|Graphique|Gráfico|Chart|Graph)\b/i.test(el.textContent)) {
+        const near = [el.previousElementSibling, el.nextElementSibling].filter(Boolean);
+        const hasPic = near.some((n) => /^(image|fig|object)$/.test(n.nodeName) || n.querySelector('image, object'));
+        if (!hasPic) at(el, 'warning', `Figure caption "${el.textContent.replace(/\s+/g, " ").trim().slice(0, 60)}" has no image next to it`);
+      }
       if (tag === 'p' && !el.firstElementChild && el.textContent.length > 3 && !el.textContent.replace(/[\s\u00a0\u2000-\u200b\u202f\u3000]/g, '')) {
         const n = (el.textContent.match(/\u00a0/g) || []).length;
         at(el, 'warning', `Paragraph contains only spaces${n ? ` (${n} non-breaking)` : ''}: it shows as empty space`);

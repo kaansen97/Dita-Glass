@@ -26,6 +26,7 @@ a counter in the status bar (click it to jump from problem to problem). Checks r
 - `<image>` has an `href`, and every referenced image, topic or file exists
 - table rows don't have more entries than `tgroup/@cols`, and `colspec` count matches `cols`
 - `<title>` is not empty
+- every figure caption ("Figure 2: …") has an image next to it
 - no paragraph consists only of spaces or non-breaking spaces (it would show as an unexplained gap)
 
 **DTD validation:** every file is validated against the DTD in its DOCTYPE, the same way DITA-OT
