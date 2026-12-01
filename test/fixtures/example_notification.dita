@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="t0001" outputclass="TopicType=Section" xml:lang="en">
+  <title>NOTIFICATION OF A TEMPORARY MEASURE</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <keyword rdf-id="https://vocab.example.org/thesaurus/c_101">food safety</keyword>
+        <keyword rdf-id="https://vocab.example.org/thesaurus/c_102">animal health</keyword>
+        <keyword rdf-id="https://vocab.example.org/thesaurus/c_103">imports</keyword>
+        <keyword rdf-id="https://vocab.example.org/thesaurus/c_104">virus</keyword>
+      </keywords>
+      <othermeta name="AccessLevel" content="PUBLIC"/>
+      <othermeta name="Symbol" content="EX/N/ABC/001"/>
+      <othermeta name="CountryTerritoryMainlyConcerned_id" content="https://vocab.example.org/country/101"/>
+      <othermeta name="CountryTerritoryConcerned_id" content="https://vocab.example.org/country/102"/>
+      <othermeta name="MainKeyword_id" content="https://vocab.example.org/thesaurus/c_101"/>
+      <othermeta name="BodyConcerned_id" content="https://vocab.example.org/body/7"/>
+    </metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <table class="- topic/table " colsep="1" rowsep="1" frame="all">
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec colname="col1" colnum="1" class="- topic/colspec "/>
+        <colspec colname="col2" colnum="2" class="- topic/colspec "/>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal">
+                <b class="+ topic/ph hi-d/b ">1.</b>
+              </p>
+            </entry>
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal">
+                <b class="+ topic/ph hi-d/b ">Notifying country:</b>
+                <u class="+ topic/ph hi-d/u ">REPUBLIC OF EXAMPLE</u>
+              </p>
+              <p class="- topic/p " outputclass="Normal">
+                <b class="+ topic/ph hi-d/b ">If applicable, name of local government involved:</b>
+              </p>
+            </entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal">
+                <b class="+ topic/ph hi-d/b ">2.</b>
+              </p>
+            </entry>
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal"><b class="+ topic/ph hi-d/b ">Agency responsible:</b> Example Food and Drug Authority (EFDA)</p>
+            </entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal">
+                <b class="+ topic/ph hi-d/b ">3.</b>
+              </p>
+            </entry>
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal"><b class="+ topic/ph hi-d/b ">Products covered:</b> Fresh fruit, dried fruit and their products</p>
+            </entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal">
+                <b class="+ topic/ph hi-d/b ">4.</b>
+              </p>
+            </entry>
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal"><b class="+ topic/ph hi-d/b ">Description of content:</b> Following a report dated 3 February 2026, imports of fresh fruit from the Northern Province are temporarily suspended. Processed products that were <i class="+ topic/ph hi-d/i ">heat-treated</i> remain allowed.</p>
+              <p class="- topic/p " outputclass="Normal">
+                <xref class="- topic/xref " href="https://example.org/notices/2026-001.pdf" format="html" scope="external">
+                  <u class="+ topic/ph hi-d/u ">https://example.org/notices/2026-001.pdf</u>
+                </xref>
+              </p>
+            </entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal">
+                <b class="+ topic/ph hi-d/b ">5.</b>
+              </p>
+            </entry>
+            <entry class="- topic/entry ">
+              <p class="- topic/p " outputclass="Normal"><b class="+ topic/ph hi-d/b ">Date of entry into force:</b> 1 March 2026</p>
+              <p class="- topic/p " outputclass="Normal">Tel: +(00 12) 345 6789</p>
+              <p class="- topic/p " outputclass="Normal">E-mail: <xref class="- topic/xref " href="mailto:enquiries@example.org" format="html" scope="external"><u class="+ topic/ph hi-d/u ">enquiries@example.org</u></xref></p>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </body>
+</topic>

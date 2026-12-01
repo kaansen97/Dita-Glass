@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA BookMap//EN" "bookmap.dtd">
+<bookmap xml:lang="en">
+  <booktitle>
+    <mainbooktitle>
+      <ph>Whole-document test: a notification, a chart and a missing topic</ph>
+    </mainbooktitle>
+  </booktitle>
+  <bookmeta>
+    <metadata>
+      <keywords>
+        <keyword rdf-id="https://vocab.example.org/thesaurus/c_101">food safety</keyword>
+      </keywords>
+      <othermeta name="DocumentDate" content="2026-03-02"/>
+      <othermeta name="Symbol" content="EX/N/ABC/001"/>
+      <othermeta name="DocumentType_id" content="https://vocab.example.org/document_types/c_1"/>
+      <othermeta name="BodyIssuing_id" content="https://vocab.example.org/body/7"/>
+    </metadata>
+  </bookmeta>
+  <chapter href="example_notification.dita" class="- map/topicref bookmap/chapter "/>
+  <chapter href="example_chart.dita" class="- map/topicref bookmap/chapter "/>
+  <chapter href="missing_topic.dita" class="- map/topicref bookmap/chapter "/>
+</bookmap>

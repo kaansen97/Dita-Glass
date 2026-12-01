@@ -1,0 +1,4 @@
+*.vsix
+__pycache__/
+test/*.local.json
+.claude

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA BookMap//EN" "bookmap.dtd">
+<bookmap xml:lang="en">
+  <booktitle>
+    <mainbooktitle>
+      <ph>Example committee - Notification of a temporary measure - Republic of Example - Fresh fruit</ph>
+    </mainbooktitle>
+  </booktitle>
+  <bookmeta>
+    <metadata>
+      <keywords>
+        <keyword rdf-id="https://vocab.example.org/thesaurus/c_101">food safety</keyword>
+      </keywords>
+      <othermeta name="DocumentDate" content="2026-03-02"/>
+      <othermeta name="Symbol" content="EX/N/ABC/001"/>
+      <othermeta name="DocumentType_id" content="https://vocab.example.org/document_types/c_1"/>
+      <othermeta name="BodyIssuing_id" content="https://vocab.example.org/body/7"/>
+      <othermeta name="ProductConcerned_id" content="https://vocab.example.org/product/c_999"/>
+    </metadata>
+  </bookmeta>
+  <chapter href="example_notification.dita" class="- map/topicref bookmap/chapter "/>
+</bookmap>

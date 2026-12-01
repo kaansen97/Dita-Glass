@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Browser test harness for the webview: serve the repo root
+     (python -m http.server 8765) and open /test/harness.html#<fixture file>.
+     loadBook('book_test.ditamap') shows a map with all its topics (whole-document view). -->
+<html><head><meta charset="UTF-8"><link rel="stylesheet" href="../media/editor.css"></head>
+<body><div id="app"></div>
+<script>
+  window.SENT = [];
+  window.EDITS = {}; // doc id ('' = the tab's own file) -> last text the editor sent
+  const BASE = new URL('fixtures', location.href).href.replace(/\/$/, '');
+  // Mock of the VS Code API: answers like the extension does (minus DTD).
+  window.acquireVsCodeApi = () => ({
+    postMessage: async (m) => {
+      SENT.push(m);
+      const doc = m.doc;
+      if (m.type === 'edit') EDITS[doc || ''] = m.text;
+      if (m.type === 'bookMode') { if (m.on && window.MAPNAME) loadBook(window.MAPNAME); else loadFixture(window.MAPNAME); return; }
+      if (m.type === 'resolve' || m.type === 'vocabSearch') {
+        const V = await window.VOCAB;
+        if (!V) return;
+        if (m.type === 'resolve') {
+          const map = {};
+          for (const u of m.uris) { const c = V.concepts[u]; map[u] = c ? { label: c.l[m.lang] || c.l.en, vocab: V.of[u], labels: c.l } : null; }
+          setTimeout(() => window.postMessage({ type: 'labels', map }, '*'), window.LABEL_DELAY || 0);
+        } else {
+          const q = (m.q || '').toLowerCase(), uris = m.key ? V.vocabs[m.key] || [] : Object.keys(V.concepts);
+          const items = uris.filter((u) => JSON.stringify(V.concepts[u]).toLowerCase().includes(q)).slice(0, 40)
+            .map((u) => ({ uri: u, label: V.concepts[u].l[m.lang] || V.concepts[u].l.en, vocab: V.of[u] }));
+          window.postMessage({ type: 'vocabResults', reqId: m.reqId, items, doc }, '*');
+        }
+        return;
+      }
+      if (m.type === 'check') {
+        const items = m.items.slice();
+        for (const r of m.refs) {
+          const ok = await fetch('fixtures/' + r.href.split('#')[0], { method: 'HEAD' }).then((x) => x.ok, () => false);
+          if (!ok) items.push({ line: r.line, col: r.col, severity: 'error', source: 'references', msg: 'File not found: ' + r.href });
+        }
+        window.postMessage({ type: 'diagnostics', version: m.version, items, dtd: 'off', doc }, '*');
+      }
+    },
+    getState: () => null,
+    setState: () => {},
+  });
+</script>
+<script src="../media/editor.js"></script>
+<script>
+  // optional: test/vocab.local.json = a copy of a vocab-*.json index (not committed)
+  window.VOCAB = fetch('vocab.local.json').then((r) => r.ok ? r.json() : null).then((V) => {
+    if (!V) return null;
+    V.of = {}; for (const [k, us] of Object.entries(V.vocabs)) for (const u of us) V.of[u] = k;
+    const map = { BodyIssuing: 'bodies', BodyConcerned: 'bodies', OtherBodyMentioned: 'bodies', CountryTerritoryConcerned: 'countries',
+      CountryTerritoryMainlyConcerned: 'countries', OtherCountryMentioned: 'countries', DocumentType: 'document_types', Source_issuing: 'document_sources',
+      Version: 'document_versions', Status: 'document_status', MainKeyword: 'thesaurus', keyword: 'thesaurus', ProductConcerned: 'product_dictionary',
+      OtherProductMentioned: 'product_dictionary', Article_basis: 'articles', OtherArticleMentioned: 'articles', AccessType: 'access_rights', ContentSource: 'content_source' };
+    window.postMessage({ type: 'vocabConfig', config: { state: 'ready', map, keys: Object.keys(V.vocabs) } }, '*');
+    return V;
+  });
+  window.loadFixture = async (name, text) => {
+    text = text ?? await fetch('fixtures/' + name).then((r) => r.text());
+    window.FIXTURE = text;
+    if (/\.ditamap$/.test(name)) window.MAPNAME = name;
+    window.postMessage({ type: 'load', mode: 'single', text, fileName: name, base: BASE }, '*');
+  };
+  // whole-document view: the map plus every topic it references (missing ones flagged)
+  window.loadBook = async (mapName) => {
+    window.MAPNAME = mapName;
+    const mapText = await fetch('fixtures/' + mapName).then((r) => r.text());
+    const hrefs = [...mapText.matchAll(/<(?:chapter|topicref|appendix|part)\b[^>]*?\bhref="([^"]+)"/g)].map((x) => x[1]);
+    const topics = [];
+    window.TOPICS = {};
+    for (const [i, href] of hrefs.entries()) {
+      const r = await fetch('fixtures/' + href);
+      const t = { doc: 't' + i, href, fileName: href.split('/').pop(), base: BASE };
+      if (r.ok) { t.text = await r.text(); TOPICS[t.doc] = t.text; } else t.missing = true;
+      topics.push(t);
+    }
+    window.FIXTURE = mapText;
+    window.postMessage({ type: 'book', map: { text: mapText, fileName: mapName, base: BASE }, topics }, '*');
+  };
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('book:')) loadBook(h.slice(5));
+  else loadFixture(h || 'example_notification.dita');
+</script>
+</body></html>

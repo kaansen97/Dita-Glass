@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="t0002" outputclass="TopicType=Chart" xml:lang="en">
+  <title>Chart 1 – Fruit, share of exports: top three exporters (2015 vs 2025)</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <keyword rdf-id="https://vocab.example.org/thesaurus/c_201">exports</keyword>
+      </keywords>
+      <othermeta name="TopicType" content="Chart"/>
+    </metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">
+      <image class="- topic/image " href="images/chart_1.png" placement="inline">
+        <alt>Chart for 2015</alt>
+      </image>
+    </p>
+    <p class="- topic/p ">
+      <image class="- topic/image " href="images/chart_2.png" placement="inline">
+        <alt>Chart for 2025</alt>
+      </image>
+    </p>
+    <p class="- topic/p ">Source: made-up figures for testing.</p>
+  </body>
+</topic>
