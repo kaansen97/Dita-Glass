@@ -2,7 +2,7 @@
   "name": "dita-glass",
   "displayName": "DITA Glass",
   "description": "DITA Glass: visual (WYSIWYG) editor for custom DITA topics and bookmaps, with live DTD validation, RDF-controlled metadata and inline images.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "publisher": "data-intelligence",
   "license": "MIT",
   "engines": {

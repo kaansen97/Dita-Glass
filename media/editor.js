@@ -26,13 +26,23 @@
   // ---------- shared state ----------
   // stateObj is persisted with vscode.setState: UI toggles + per-file data in stateObj.docs
   const stateObj = { docs: {}, ...saved };
-  let showTags = !!saved.showTags;
+  // tag markers: 'inline' (default), 'all' (every element) or 'none'; older saved state stored true/false
+  let tagsMode = saved.tagsMode || (saved.showTags === true ? 'all' : 'inline');
+  const TAG_LABEL = { inline: '</> Tags: inline', all: '</> Tags: all', none: '</> Tags: off' };
+  function applyTagsMode() {
+    document.body.classList.toggle('show-tags', tagsMode === 'all');
+    document.body.classList.toggle('tags-inline', tagsMode === 'inline');
+    const b = app.querySelector('[data-cmd="tags"]');
+    b.textContent = TAG_LABEL[tagsMode];
+    b.classList.toggle('on', tagsMode !== 'none');
+    b.title = 'Tag markers: click to switch between inline elements only, all elements, and off';
+  }
   let showChanges = saved.showChanges !== false;
   let vocabCfg = { state: 'off', map: {} };
   const docs = new Map(); // docId -> document instance ('' = the file of this editor tab)
   let active = null;
   let isMap = false, bookMode = false;
-  const saveState = () => { stateObj.showTags = showTags; stateObj.showChanges = showChanges; stateObj.pageStyle = (typeof oxygenView === 'undefined' || oxygenView) ? 'oxygen' : 'theme'; vscode.setState(stateObj); };
+  const saveState = () => { stateObj.tagsMode = tagsMode; stateObj.showChanges = showChanges; stateObj.pageStyle = (typeof oxygenView === 'undefined' || oxygenView) ? 'oxygen' : 'theme'; vscode.setState(stateObj); };
 
   // ---------- shell ----------
   const app = document.getElementById('app');
@@ -71,8 +81,7 @@
   const crumbsEl = document.getElementById('crumbs');
   const attrsEl = document.getElementById('attrs');
   const statusEl = document.getElementById('status');
-  document.body.classList.toggle('show-tags', showTags);
-  app.querySelector('[data-cmd="tags"]').classList.toggle('on', showTags);
+  applyTagsMode();
   document.body.classList.toggle('tc-off', saved.showChanges === false);
   let oxygenView = saved.pageStyle !== 'theme';
   document.body.classList.toggle('style-oxygen', oxygenView);
@@ -1436,8 +1445,8 @@
 
   function run(cmd) {
     if (cmd === 'tags') {
-      showTags = !showTags; document.body.classList.toggle('show-tags', showTags);
-      app.querySelector('[data-cmd="tags"]').classList.toggle('on', showTags); saveState(); return;
+      tagsMode = { inline: 'all', all: 'none', none: 'inline' }[tagsMode] || 'inline';
+      applyTagsMode(); saveState(); return;
     }
     if (cmd === 'source') { post({ type: 'source' }); return; }
     if (cmd === 'oxygen') {

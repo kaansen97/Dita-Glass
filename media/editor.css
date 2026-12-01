@@ -274,3 +274,19 @@ tr.tc-row-new td, .kw.tc-row-new { background: rgba(46, 160, 67, .14); }
 .style-oxygen .book-head { color: #6a6a6a; border-bottom-color: #e0e0e0; }
 .style-oxygen .book-head button { color: #444; border-color: #c4c4c4; }
 .style-oxygen .book-missing { background: #fff4f4; }
+
+
+/* ---------- inline tag markers (default): start/end markers around inline elements ----------
+   like Oxygen's tag markers: links, bold/italic/underline, ph, keyword, term ... show where they
+   start and end. Block elements stay clean; "Tags: all" marks every element. */
+.tags-inline span.d::before, .tags-inline span.d::after {
+  content: attr(data-dita); display: inline-block; font: 9px/13px var(--vscode-editor-font-family, monospace);
+  color: var(--tag-fg); background: var(--tag-bg); opacity: .7; padding: 0 4px; margin: 0 2px;
+  vertical-align: 1px; user-select: none; pointer-events: none; font-weight: normal; font-style: normal; text-decoration: none;
+}
+.tags-inline span.d::before { border-radius: 6px 2px 2px 6px; }
+.tags-inline span.d::after { content: '/' attr(data-dita); border-radius: 2px 6px 6px 2px; }
+.tags-inline span.d-image::before, .tags-inline span.d-image::after { content: none; }
+.style-oxygen.tags-inline span.d::before, .style-oxygen.tags-inline span.d::after {
+  font: 9px/13px Arial, sans-serif; color: #555; background: #ececec; border: 1px solid #c6c6c6; opacity: 1;
+}

@@ -12,7 +12,8 @@ it is and writes it back unchanged except for your edits; the status bar shows
 - **Bookmaps:** the book title, `bookmeta`, and each chapter as a card. Click 📄 to open the topic.
 - **Metadata** (`prolog`, `bookmeta`, `topicmeta`): starts collapsed. Click a card to edit keywords (and their `rdf-id`) and `othermeta` name/content pairs, add or remove entries, filter them, or **Edit as XML**.
 - **Inspector** (right side): breadcrumb path of the selected element, its problems, and editing of every attribute.
-- **</> Tags** shows the element name on every block and inline.
+- **</> Tags** switches the tag markers: *inline* (default: start and end markers around links, bold,
+  `ph`, `keyword` and other inline elements, like Oxygen), *all* (every element) or *off*.
 
 ## Validation
 
@@ -42,7 +43,8 @@ background. W3C SVG/MathML content is not validated (DITA-OT doesn't ship those 
 
 **📄 Oxygen view** (on by default) shows the document the way Oxygen XML Author does: white
 pages on a grey canvas, Arial text, grey table rules, blue underlined links, and, in a map, each
-topic as its own page. With **</> Tags** on, every element gets Oxygen-style start and end markers.
+topic as its own page. Inline elements such as links show Oxygen-style start and end markers; **</> Tags: all** adds them to
+every element.
 Track changes follow Oxygen too: inserted text is blue and underlined, deleted text red and struck
 through. Turn the button off to follow the VS Code colour theme instead.
 
