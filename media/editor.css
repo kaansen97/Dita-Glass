@@ -290,3 +290,7 @@ tr.tc-row-new td, .kw.tc-row-new { background: rgba(46, 160, 67, .14); }
 .style-oxygen.tags-inline span.d::before, .style-oxygen.tags-inline span.d::after {
   font: 9px/13px Arial, sans-serif; color: #555; background: #ececec; border: 1px solid #c6c6c6; opacity: 1;
 }
+
+/* Ctrl+click on links */
+.ctrl-down .d-xref, .ctrl-down .d-link, .ctrl-down .d-chapter > .ui-link, .ctrl-down [data-dita][title^="Ctrl+click"] { cursor: pointer; }
+.ctrl-down .d-xref:hover { text-decoration: underline; text-decoration-thickness: 2px; }

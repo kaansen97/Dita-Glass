@@ -195,7 +195,8 @@
       h.insertBefore(imageUi(href), h.firstChild);
     } else if (href) {
       const link = uiSpan('ui-link', INLINE.has(tag) ? '↗' : '📄 ' + href, 'Open ' + href);
-      link.addEventListener('mousedown', (e) => { e.preventDefault(); post({ type: 'open', href }); });
+      link.addEventListener('mousedown', (e) => { e.preventDefault(); followLink(href); });
+      if (!h.title) h.title = `Ctrl+click to open ${href}`;
       if (INLINE.has(tag)) h.appendChild(link); else h.insertBefore(link, h.firstChild);
     }
   }
@@ -224,6 +225,17 @@
     const href = (getAttrs(el).find(([k]) => k === 'href') || [])[1];
     const ui = imageUi(href);
     old ? old.replaceWith(ui) : el.insertBefore(ui, el.firstChild);
+  }
+
+  function followLink(href) {
+    if (!href) return;
+    // a topic of the open whole document: scroll to it instead of opening another tab
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(href) && bookMode) {
+      const name = decodeURIComponent(href.split('#')[0]).split(/[\\/]/).pop();
+      const target = [...docs.values()].find((d) => d.id && d.fileLabel === name);
+      if (target) { target.page.scrollIntoView({ block: 'start' }); setActive(target); return; }
+    }
+    post({ type: 'open', href });
   }
 
   // ---------- metadata cards ----------
@@ -1478,6 +1490,15 @@
   }
 
   page.addEventListener('mousedown', () => { if (active !== api) setActive(api); });
+  // Ctrl+click (Cmd+click) follows a link, like in VS Code's text editor
+  page.addEventListener('click', (e) => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    let el = ditaAncestor(e.target);
+    while (el && !getAttrs(el).some(([k]) => k === 'href')) el = el.parentElement ? ditaAncestor(el.parentElement) : null;
+    if (!el) return;
+    e.preventDefault(); e.stopPropagation();
+    followLink((getAttrs(el).find(([k]) => k === 'href') || [])[1] || '');
+  }, true);
   page.addEventListener('click', (e) => {
     if (e.target.closest('.meta-card')) return;
     const el = ditaAncestor(e.target);
@@ -1632,6 +1653,10 @@
     else if (m.type === 'vocabResults') d.onVocabResults(m.items);
     else if (m.type === 'reveal') { d.page.scrollIntoView({ block: 'start' }); setActive(d); }
   });
+
+  const ctrlState = (e) => document.body.classList.toggle('ctrl-down', !!(e.ctrlKey || e.metaKey));
+  window.addEventListener('keydown', ctrlState); window.addEventListener('keyup', ctrlState);
+  window.addEventListener('blur', () => document.body.classList.remove('ctrl-down'));
 
   // exposed for tests
   window.ditaEditor = {

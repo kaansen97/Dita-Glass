@@ -8,6 +8,7 @@ it is and writes it back unchanged except for your edits; the status bar shows
 
 - **DITA Glass icon in the left Activity Bar:** the **Documents** panel lists every bookmap in the open folder (by its title) with its topics in map order, plus any topics not in a map. Click one to open it in DITA Glass; right-click → *Open DITA Source* for the XML. Missing files referenced by a map show a ⚠.
 - Opens `.dita` and `.ditamap` files visually by default. Use **{ } Source** to open the XML side by side; both views stay in sync.
+- **Links:** Ctrl+click (Cmd+click) a link to open it; a link to another topic of the open document scrolls there.
 - **Topics:** titles, paragraphs, bold/italic/underline, lists, notes, CALS tables, xrefs (click ↗ to open), and **images shown in place** (paths relative to the topic, e.g. `images/img_0001.png`).
 - **Bookmaps:** the book title, `bookmeta`, and each chapter as a card. Click 📄 to open the topic.
 - **Metadata** (`prolog`, `bookmeta`, `topicmeta`): starts collapsed. Click a card to edit keywords (and their `rdf-id`) and `othermeta` name/content pairs, add or remove entries, filter them, or **Edit as XML**.
@@ -86,6 +87,10 @@ root element, or remove more than half of it. With auto-save on, this stops a ba
 reaches the disk. The toolbar's Delete and Unwrap never remove `<topic>`, `<body>` or a map's
 structure.
 
+The standard OASIS DITA 1.3 modules are bundled (`oasis-dita-1.3/`, see its NOTICE), so the DTD check
+only needs your own DTD folder. If a module still can't be found, DITA Glass shows one setup message
+instead of validating against a half-loaded DTD.
+
 ## Controlled metadata (RDF)
 
 Point DITA Glass to the folder with your SKOS `.rdf` vocabularies and metadata becomes readable
@@ -116,7 +121,7 @@ Documents panel, or **⚙ set up** in the editor's status bar, then pick:
 | Setting | What to choose |
 |---|---|
 | `ditaGlass.dtdFolder` | folder with your DTD shells (`topic.dtd`, `bookmap.dtd`) and their `.mod` / `.ent` files |
-| `ditaGlass.catalogFiles` | `catalog-dita.xml` of a DITA-OT install (standard DITA modules) |
+| `ditaGlass.catalogFiles` | optional: extra OASIS catalogs (the standard DITA 1.3 modules are built in) |
 | `ditaGlass.rdfFolder` | folder with the SKOS `.rdf` vocabularies |
 | `ditaGlass.pythonPath` | Python 3 with `lxml`, only for the DTD check; leave `python` to auto-detect |
 | `ditaGlass.updateFolder` | shared folder where new `dita-glass-x.y.z.vsix` versions are published |

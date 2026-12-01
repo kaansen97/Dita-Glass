@@ -2,7 +2,7 @@
   "name": "dita-glass",
   "displayName": "DITA Glass",
   "description": "DITA Glass: visual (WYSIWYG) editor for custom DITA topics and bookmaps, with live DTD validation, RDF-controlled metadata and inline images.",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "publisher": "data-intelligence",
   "license": "MIT",
   "engines": {
@@ -99,7 +99,7 @@
         "ditaGlass.dtdFolder": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Folder with your custom DTD shells and modules (`topic.dtd`, `bookmap.dtd`, `.mod`, `.ent`). Files here win over the catalog."
+          "markdownDescription": "Folder with your DTD shells and their own modules (`topic.dtd`, `bookmap.dtd`, `.mod`, `.ent`). This is all the DTD check needs: the standard OASIS DITA 1.3 modules they refer to are built in."
         },
         "ditaGlass.catalogFiles": {
           "type": "array",
@@ -107,7 +107,7 @@
             "type": "string"
           },
           "default": [],
-          "markdownDescription": "OASIS XML catalogs used to find the standard DITA modules (`-//OASIS//ENTITIES DITA 1.3 ...//EN`). DITA-OT's `catalog-dita.xml` covers all of them."
+          "markdownDescription": "Optional OASIS XML catalogs (for example a DITA-OT `catalog-dita.xml`). The standard DITA 1.3 modules are built into DITA Glass, so you only need this for other standard modules or a different DITA version."
         },
         "ditaGlass.pythonPath": {
           "type": "string",

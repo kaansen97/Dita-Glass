@@ -28,6 +28,10 @@ from lxml import etree
 
 folder = sys.argv[1] if len(sys.argv) > 1 else ""
 catalogs = [c.strip() for c in (sys.argv[2] if len(sys.argv) > 2 else "").split(";") if c.strip()]
+# the standard OASIS DITA 1.3 modules ship with DITA Glass: used for anything the user's catalogs don't provide
+BUNDLED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "oasis-dita-1.3", "catalog.xml")
+if os.path.isfile(BUNDLED):
+    catalogs.append(BUNDLED)
 CACHE = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "dita-glass", "dtd-cache")
 
 
@@ -283,7 +287,7 @@ class Flattener:
 
 
 def flat_dtd(pubid, sysid):
-    key = hashlib.sha1(f"{pubid}|{sysid}|{folder}|{';'.join(catalogs)}|v2".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{pubid}|{sysid}|{folder}|{';'.join(catalogs)}|v3".encode()).hexdigest()[:16]
     meta_p, dtd_p = os.path.join(CACHE, key + ".json"), os.path.join(CACHE, key + ".dtd")
     try:
         with open(meta_p, encoding="utf-8") as fh:
@@ -298,6 +302,12 @@ def flat_dtd(pubid, sysid):
     os.makedirs(CACHE, exist_ok=True)
     with open(dtd_p, "w", encoding="utf-8") as fh:
         fh.write(text)
+    core_missing = [m for m in fl.missing if not re.search(r"svg|mathml", m, re.I)]
+    if core_missing:
+        # never validate against a half-loaded DTD: every element would be reported as undeclared
+        raise SetupError("these DTD modules were not found: " + "; ".join(core_missing[:4])
+                         + (f" (+{len(core_missing) - 4} more)" if len(core_missing) > 4 else "")
+                         + ". Check ditaGlass.dtdFolder and ditaGlass.catalogFiles.")
     with open(meta_p, "w", encoding="utf-8") as fh:
         json.dump({"dtd": dtd_path, "files": {f: os.path.getmtime(f) for f in fl.files}}, fh)
     return text

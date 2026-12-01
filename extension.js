@@ -244,7 +244,7 @@ class DitaEditorProvider {
     const cfg = vscode.workspace.getConfiguration('ditaGlass');
     const folder = (cfg.get('dtdFolder') || '').trim();
     const catalogs = (cfg.get('catalogFiles') || []).map((c) => String(c).trim()).filter(Boolean);
-    if (!cfg.get('validateWithDtd') || (!folder && !catalogs.length)) { this.dtdStatus = 'off'; return Promise.resolve([]); }
+    if (!cfg.get('validateWithDtd') || !folder) { this.dtdStatus = 'off'; return Promise.resolve([]); }
     const missing = [folder, ...catalogs].filter((p) => p && !fs.existsSync(p));
     if (missing.length) {
       this.dtdStatus = 'error';
@@ -272,8 +272,9 @@ class DitaEditorProvider {
       const child = execFile(py.exe, [...py.args, '-I', script, folder, catalogs.join(';')], { timeout: 120000, maxBuffer: 16 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
         try {
           const out = JSON.parse(stdout);
-          this.dtdStatus = out.some((d) => d.source === 'dtd-setup') ? 'error' : 'on';
-          this.dtdMessage = '';
+          const setup = out.find((d) => d.source === 'dtd-setup');
+          this.dtdStatus = setup ? 'error' : 'on';
+          this.dtdMessage = setup ? setup.message : '';
           resolve(out.map((d) => ({
             line: Math.max(0, (d.line || 1) - 1),
             col: Math.max(0, (d.column || 1) - 1),

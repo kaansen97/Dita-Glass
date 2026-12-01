@@ -37,6 +37,10 @@ content_types = """<?xml version="1.0" encoding="utf-8"?>
   <Default Extension=".md" ContentType="text/markdown" />
   <Default Extension="" ContentType="text/plain" />
   <Default Extension=".svg" ContentType="image/svg+xml" />
+  <Default Extension=".dtd" ContentType="application/xml-dtd" />
+  <Default Extension=".mod" ContentType="text/plain" />
+  <Default Extension=".ent" ContentType="text/plain" />
+  <Default Extension=".xml" ContentType="text/xml" />
   <Default Extension=".vsixmanifest" ContentType="text/xml" />
 </Types>
 """
@@ -46,5 +50,9 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("extension.vsixmanifest", manifest)
     for f in FILES:
         z.write(ROOT / f, "extension/" + f)
+    # standard OASIS DITA 1.3 DTD modules (see oasis-dita-1.3/NOTICE.md)
+    for p in sorted((ROOT / "oasis-dita-1.3").rglob("*")):
+        if p.is_file():
+            z.write(p, "extension/" + p.relative_to(ROOT).as_posix())
 
 print(out)
