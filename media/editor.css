@@ -218,3 +218,59 @@ tr.tc-row-new td, .kw.tc-row-new { background: rgba(46, 160, 67, .14); }
 .book-topic.active-doc { border-left-color: var(--accent); }
 .book-topic.active-doc > .book-head { color: var(--fg); }
 .book-missing { color: var(--vscode-errorForeground, #c72e2e); border: 1px dashed currentColor; border-radius: 4px; padding: 10px 12px; }
+
+
+/* ---------- Oxygen-style page view ----------
+   White paper on a grey canvas, black Arial text, grey table rules, blue links,
+   Oxygen-like tag markers and track changes (underlined inserts, struck deletes).
+   Only the document area changes; toolbar and side panels follow VS Code. */
+.style-oxygen .doc-scroll { background: #d9d9d9; }
+.style-oxygen .page {
+  --fg: #000; --bg: #fff; --muted: #6a6a6a; --border: #a9a9a9; --link: #0645ad; --side: #f4f4f4;
+  --input-bg: #fff; --input-fg: #000; --accent: #4a90d9; --tag-bg: #e6e6e6; --tag-fg: #444; --ok: #2e7d32; --warn: #a15c00;
+  --btn-hover: rgba(0, 0, 0, .07);
+  background: #fff; color: #000; max-width: 900px; padding: 36px 48px 48px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25); font-family: Arial, Helvetica, sans-serif;
+}
+.style-oxygen .root { font-size: 14px; line-height: 1.4; }
+.style-oxygen .d-topic > .d-title, .style-oxygen .d-mainbooktitle { font-size: 24px; font-weight: bold; color: #000; margin: 0 0 14px; }
+.style-oxygen .d-topic .d-topic > .d-title { font-size: 20px; }
+.style-oxygen .d-section > .d-title, .style-oxygen .d-example > .d-title { font-size: 17px; font-weight: bold; margin: 18px 0 6px; }
+.style-oxygen .d-table > .d-title, .style-oxygen .d-fig > .d-title { font-style: normal; font-weight: bold; margin: 12px 0 4px; }
+.style-oxygen div.d-p { margin: 6px 0; }
+.style-oxygen .d-entry, .style-oxygen .d-stentry { border: 1px solid #a0a0a0; padding: 3px 6px; }
+.style-oxygen .d-thead .d-entry, .style-oxygen .d-sthead .d-stentry { background: #ececec; }
+.style-oxygen .d-xref { color: #0645ad; text-decoration: underline; }
+.style-oxygen .d-note { background: #f7f7f7; border-left-color: #8a8a8a; }
+.style-oxygen .d-codeblock, .style-oxygen .d-pre, .style-oxygen .d-lines { background: #f4f4f4; border: 1px solid #ddd; }
+.style-oxygen .ui-image img { border: none; }
+.style-oxygen .meta-card { background: #f4f4f4; border-color: #cfcfcf; color: #333; }
+.style-oxygen .meta-card input, .style-oxygen .picker input { border-color: #c4c4c4; }
+.style-oxygen .picker { background: #fff; color: #000; border-color: #b9b9b9; }
+.style-oxygen .d-chapter, .style-oxygen .d-topicref, .style-oxygen .d-appendix, .style-oxygen .d-part { border-color: #cfcfcf; background: #fafafa; }
+.style-oxygen .d.is-current { outline: 1px solid #4a90d9 !important; background: rgba(74, 144, 217, .05); }
+.style-oxygen ::selection { background: #b5d5ff; color: #000; }
+/* tag markers like Oxygen's "full tags": a start and an end marker around each element */
+.style-oxygen.show-tags .d::before, .style-oxygen.show-tags .d::after {
+  content: attr(data-dita); display: inline-block; font: 10px/14px Arial, sans-serif; color: #444; background: #e6e6e6;
+  border: 1px solid #bdbdbd; padding: 0 5px; margin: 0 3px; vertical-align: middle; opacity: 1; user-select: none; pointer-events: none;
+}
+.style-oxygen.show-tags .d::before { border-radius: 7px 2px 2px 7px; }
+.style-oxygen.show-tags .d::after { content: '/' attr(data-dita); border-radius: 2px 7px 7px 2px; }
+.style-oxygen.show-tags div.d { outline: 1px dotted #c8c8c8; }
+.style-oxygen.show-tags .d-colspec::before, .style-oxygen.show-tags .d-colspec::after { content: none; }
+/* track changes in Oxygen style */
+.style-oxygen .tc-ins { background: none; box-shadow: inset 2px 0 0 #1b8a3a; }
+.style-oxygen .tc-mod { box-shadow: inset 2px 0 0 #1b8a3a; }
+.style-oxygen ::highlight(dg-ins) { background-color: transparent; color: #1b6fd1; text-decoration: underline; }
+.style-oxygen .tc-del-inline { background: none; color: #c00; text-decoration: line-through; }
+.style-oxygen .tc-ghost { color: #c00; border-left-color: #c00; }
+/* whole document: each topic is its own sheet of paper */
+.style-oxygen.book-mode .page { background: transparent; box-shadow: none; padding: 0; max-width: 940px; }
+.style-oxygen.book-mode .book-map, .style-oxygen.book-mode .book-topic {
+  background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); padding: 10px 40px 32px; margin: 0 0 22px; border-left: none;
+}
+.style-oxygen.book-mode .book-topic.active-doc { box-shadow: 0 0 0 2px #4a90d9, 0 1px 4px rgba(0, 0, 0, .25); }
+.style-oxygen .book-head { color: #6a6a6a; border-bottom-color: #e0e0e0; }
+.style-oxygen .book-head button { color: #444; border-color: #c4c4c4; }
+.style-oxygen .book-missing { background: #fff4f4; }

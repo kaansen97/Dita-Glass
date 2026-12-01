@@ -26,6 +26,7 @@ a counter in the status bar (click it to jump from problem to problem). Checks r
 - `<image>` has an `href`, and every referenced image, topic or file exists
 - table rows don't have more entries than `tgroup/@cols`, and `colspec` count matches `cols`
 - `<title>` is not empty
+- no paragraph consists only of spaces or non-breaking spaces (it would show as an unexplained gap)
 
 **DTD validation:** every file is validated against the DTD in its DOCTYPE, the same way DITA-OT
 does (element order, allowed children, unknown elements and attributes). It needs Python with
@@ -35,6 +36,14 @@ Because libxml2 can't load DITA DTDs directly ("entity amplification" limit), `v
 flattens each DTD once into `%LOCALAPPDATA%\dita-glass\dtd-cache` and reuses it until a DTD
 file changes. The first check after a DTD change takes about 10 s; after that about 2 s, in the
 background. W3C SVG/MathML content is not validated (DITA-OT doesn't ship those modules).
+
+## Oxygen view
+
+**📄 Oxygen view** (on by default) shows the document the way Oxygen XML Author does: white
+pages on a grey canvas, Arial text, grey table rules, blue underlined links, and, in a map, each
+topic as its own page. With **</> Tags** on, every element gets Oxygen-style start and end markers.
+Track changes follow Oxygen too: inserted text is blue and underlined, deleted text red and struck
+through. Turn the button off to follow the VS Code colour theme instead.
 
 ## Whole document (maps)
 

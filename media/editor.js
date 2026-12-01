@@ -32,7 +32,7 @@
   const docs = new Map(); // docId -> document instance ('' = the file of this editor tab)
   let active = null;
   let isMap = false, bookMode = false;
-  const saveState = () => { stateObj.showTags = showTags; stateObj.showChanges = showChanges; vscode.setState(stateObj); };
+  const saveState = () => { stateObj.showTags = showTags; stateObj.showChanges = showChanges; stateObj.pageStyle = (typeof oxygenView === 'undefined' || oxygenView) ? 'oxygen' : 'theme'; vscode.setState(stateObj); };
 
   // ---------- shell ----------
   const app = document.getElementById('app');
@@ -51,6 +51,7 @@
       <button data-cmd="tags" title="Show element tags" class="toggle">&lt;/&gt; Tags</button>
       <button data-cmd="meta" title="Expand / collapse all metadata">☰ Metadata</button>
       <button data-cmd="changes" title="Highlight what changed since the file was opened" class="toggle">± Changes</button>
+      <button data-cmd="oxygen" title="Oxygen-style page: white paper, Author-mode look (off: follow the VS Code theme)" class="toggle">📄 Oxygen view</button>
       <span class="grow"></span>
       <button data-cmd="book" class="toggle" hidden title="Show the whole document: every topic of this map, one after another">📖 Whole document</button>
       <button data-cmd="source" title="Open the XML source side by side">{ } Source</button>
@@ -73,6 +74,9 @@
   document.body.classList.toggle('show-tags', showTags);
   app.querySelector('[data-cmd="tags"]').classList.toggle('on', showTags);
   document.body.classList.toggle('tc-off', saved.showChanges === false);
+  let oxygenView = saved.pageStyle !== 'theme';
+  document.body.classList.toggle('style-oxygen', oxygenView);
+  app.querySelector('[data-cmd="oxygen"]').classList.toggle('on', oxygenView);
   app.querySelector('[data-cmd="changes"]').classList.toggle('on', saved.showChanges !== false);
 
   // ---------- helpers ----------
@@ -844,6 +848,10 @@
         if (!id) at(el, 'error', `<${tag}> needs an id`);
       }
       if ((tag === 'title' || tag === 'mainbooktitle') && !el.textContent.trim() && !el.getElementsByTagName('image').length) at(el, 'warning', `Empty <${tag}>`);
+      if (tag === 'p' && !el.firstElementChild && el.textContent.length > 3 && !el.textContent.replace(/[\s\u00a0\u2000-\u200b\u202f\u3000]/g, '')) {
+        const n = (el.textContent.match(/\u00a0/g) || []).length;
+        at(el, 'warning', `Paragraph contains only spaces${n ? ` (${n} non-breaking)` : ''}: it shows as empty space`);
+      }
       if (tag === 'othermeta') {
         const c = (el.getAttribute('content') || '').trim();
         if (isUri(c) && (keyForName(el.getAttribute('name')) || /_id$/.test(el.getAttribute('name') || ''))) vocabRefs.push({ ...pos(el), name: el.getAttribute('name'), uri: c });
@@ -1425,6 +1433,10 @@
       app.querySelector('[data-cmd="tags"]').classList.toggle('on', showTags); saveState(); return;
     }
     if (cmd === 'source') { post({ type: 'source' }); return; }
+    if (cmd === 'oxygen') {
+      oxygenView = !oxygenView; document.body.classList.toggle('style-oxygen', oxygenView);
+      app.querySelector('[data-cmd="oxygen"]').classList.toggle('on', oxygenView); saveState(); return;
+    }
     if (cmd === 'changes') {
       showChanges = !showChanges; document.body.classList.toggle('tc-off', !showChanges);
       app.querySelector('[data-cmd="changes"]').classList.toggle('on', showChanges); saveState(); return;
